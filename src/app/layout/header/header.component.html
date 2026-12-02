@@ -1,0 +1,14 @@
+<header class="header">
+  <button
+    type="button"
+    class="header__menu"
+    (click)="toggleSidebar()"
+    aria-label="Ouvrir la navigation"
+  >
+    <span class="header__menu-icon" aria-hidden="true"></span>
+  </button>
+
+  <div class="header__titles">
+    <h1 class="header__title">{{ pageTitle$ | async }}</h1>
+  </div>
+</header>

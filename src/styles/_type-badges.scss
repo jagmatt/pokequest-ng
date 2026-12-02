@@ -1,0 +1,43 @@
+.pq-type {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #0b1220;
+  background: var(--pq-text-muted);
+  line-height: 1.2;
+
+  &--normal { background: var(--pq-type-normal); }
+  &--fire { background: var(--pq-type-fire); color: #1a1208; }
+  &--water { background: var(--pq-type-water); color: #0a1428; }
+  &--grass { background: var(--pq-type-grass); color: #0e1a0a; }
+  &--electric { background: var(--pq-type-electric); color: #1a1600; }
+  &--ice { background: var(--pq-type-ice); color: #0a1a1a; }
+  &--fighting { background: var(--pq-type-fighting); color: #fff; }
+  &--poison { background: var(--pq-type-poison); color: #fff; }
+  &--ground { background: var(--pq-type-ground); color: #1a1608; }
+  &--flying { background: var(--pq-type-flying); color: #120a28; }
+  &--psychic { background: var(--pq-type-psychic); color: #1a0810; }
+  &--bug { background: var(--pq-type-bug); color: #121808; }
+  &--rock { background: var(--pq-type-rock); color: #1a1608; }
+  &--ghost { background: var(--pq-type-ghost); color: #fff; }
+  &--dragon { background: var(--pq-type-dragon); color: #fff; }
+  &--dark { background: var(--pq-type-dark); color: #fff; }
+  &--steel { background: var(--pq-type-steel); color: #12121a; }
+  &--fairy { background: var(--pq-type-fairy); color: #1a0a10; }
+
+  &--sm {
+    padding: 0.15rem 0.5rem;
+    font-size: 0.65rem;
+  }
+
+  &--lg {
+    padding: 0.35rem 0.85rem;
+    font-size: 0.8rem;
+  }
+}

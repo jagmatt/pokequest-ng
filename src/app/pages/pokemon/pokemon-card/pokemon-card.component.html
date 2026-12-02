@@ -1,0 +1,23 @@
+<article class="poke-card">
+  <div class="poke-card__art">
+    <img
+      class="poke-card__image"
+      [src]="pokemon.imageUrl || 'assets/pokemon-placeholder.svg'"
+      [alt]="pokemon.name"
+      loading="lazy"
+      (error)="onImageError($event)"
+    />
+  </div>
+
+  <div class="poke-card__meta">
+    <span class="poke-card__number">{{ pokedexNumber }}</span>
+    <h3 class="poke-card__name">{{ pokemon.name }}</h3>
+
+    <div class="poke-card__types" *ngIf="types.length; else noType">
+      <app-type-badge *ngFor="let type of types" [type]="type" size="sm"></app-type-badge>
+    </div>
+    <ng-template #noType>
+      <span class="poke-card__no-type">Type inconnu</span>
+    </ng-template>
+  </div>
+</article>

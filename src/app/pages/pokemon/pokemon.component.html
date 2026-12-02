@@ -1,0 +1,108 @@
+<section class="pokedex">
+  <header class="pokedex__hero">
+    <div class="pokedex__intro">
+      <p class="pokedex__eyebrow">Collection</p>
+      <h2 class="pokedex__title">Mon Pokédex</h2>
+      <p class="pokedex__subtitle">
+        Explore ta collection, filtre par type et ouvre la fiche de chaque créature.
+      </p>
+    </div>
+
+    <div class="pokedex__actions">
+      <div class="pokedex__count" *ngIf="status !== 'error'">
+        <span class="pokedex__count-value">{{ totalCount }}</span>
+        <span class="pokedex__count-label">Pokémon</span>
+      </div>
+
+      <a routerLink="/pokemon/new" class="pq-btn pq-btn--accent">
+        <span aria-hidden="true">+</span>
+        Ajouter
+      </a>
+    </div>
+  </header>
+
+  <div class="pokedex__toolbar">
+    <div class="pokedex__search">
+      <span class="pokedex__search-icon" aria-hidden="true"></span>
+      <input
+        class="pokedex__search-input"
+        type="search"
+        placeholder="Rechercher par nom…"
+        [formControl]="searchControl"
+        autocomplete="off"
+      />
+      <button
+        *ngIf="searchControl.value"
+        type="button"
+        class="pokedex__search-clear"
+        (click)="resetSearch()"
+      >
+        Réinitialiser
+      </button>
+    </div>
+
+    <div class="pokedex__filters" *ngIf="availableTypes.length">
+      <div class="pokedex__filter-row">
+        <button
+          type="button"
+          class="pokedex__chip"
+          [class.is-active]="selectedType === null"
+          (click)="selectType(null)"
+        >
+          Tous les types
+        </button>
+
+        <button
+          *ngFor="let type of availableTypes"
+          type="button"
+          class="pokedex__chip"
+          [class.is-active]="selectedType === type"
+          (click)="selectType(type)"
+        >
+          <app-type-badge [type]="type" size="sm"></app-type-badge>
+        </button>
+      </div>
+
+      <button
+        *ngIf="selectedType"
+        type="button"
+        class="pokedex__reset-filters"
+        (click)="resetFilters()"
+      >
+        Réinitialiser les filtres
+      </button>
+    </div>
+  </div>
+
+  <div class="pq-state" *ngIf="status === 'loading'">
+    <div class="pq-spinner" aria-hidden="true"></div>
+    <p>Chargement du Pokédex…</p>
+  </div>
+
+  <div class="pq-state pq-state--error" *ngIf="status === 'error'">
+    <p>{{ errorMessage || 'Impossible de charger les Pokémon.' }}</p>
+    <button type="button" class="pq-btn pq-btn--ghost" (click)="retry()">Réessayer</button>
+  </div>
+
+  <div class="pq-state" *ngIf="status === 'empty'">
+    <p>Ton Pokédex est encore vide.</p>
+    <a routerLink="/pokemon/new" class="pq-btn pq-btn--accent">Ajouter un Pokémon</a>
+  </div>
+
+  <div class="pq-state" *ngIf="status === 'no-results'">
+    <p>Aucun Pokémon ne correspond à ta recherche.</p>
+    <button type="button" class="pq-btn pq-btn--ghost" (click)="resetAll()">
+      Effacer recherche et filtres
+    </button>
+  </div>
+
+  <div class="pokedex__grid" *ngIf="status === 'ready'">
+    <a
+      class="pokedex__card-link"
+      *ngFor="let pokemon of pokemons; trackBy: trackById"
+      [routerLink]="['/pokemon', pokemon.id]"
+    >
+      <app-pokemon-card [pokemon]="pokemon"></app-pokemon-card>
+    </a>
+  </div>
+</section>

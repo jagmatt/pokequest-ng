@@ -1,0 +1,47 @@
+<aside class="sidebar" [class.sidebar--open]="sidebarOpen$ | async">
+  <div class="sidebar__brand">
+    <span class="sidebar__mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+        <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/>
+        <path d="M2 16h28" stroke="currentColor" stroke-width="2"/>
+        <circle cx="16" cy="16" r="5" fill="currentColor"/>
+        <circle cx="16" cy="16" r="2.5" fill="var(--pq-surface)"/>
+      </svg>
+    </span>
+    <span class="sidebar__title">PokeQuest</span>
+  </div>
+
+  <nav class="sidebar__nav" aria-label="Navigation principale">
+    <a
+      *ngFor="let item of navItems"
+      class="sidebar__link"
+      [routerLink]="item.path"
+      routerLinkActive="is-active"
+      (click)="onNavigate()"
+    >
+      <span class="sidebar__icon" aria-hidden="true">
+        <svg *ngIf="item.icon === 'dashboard'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="7" height="7" rx="1"/>
+          <rect x="14" y="3" width="7" height="7" rx="1"/>
+          <rect x="3" y="14" width="7" height="7" rx="1"/>
+          <rect x="14" y="14" width="7" height="7" rx="1"/>
+        </svg>
+        <svg *ngIf="item.icon === 'pokemon'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="9"/>
+          <path d="M3 12h18"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <svg *ngIf="item.icon === 'quests'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 3l2.5 5 5.5.8-4 3.9.9 5.5L12 15.9 7.1 18.2l.9-5.5-4-3.9 5.5-.8L12 3z"/>
+        </svg>
+      </span>
+      <span class="sidebar__label">{{ item.label }}</span>
+    </a>
+  </nav>
+
+  <div class="sidebar__divider" role="separator"></div>
+
+  <div class="sidebar__footer">
+    <p class="sidebar__hint text-dim">Explorer · Capturer · Progresser</p>
+  </div>
+</aside>

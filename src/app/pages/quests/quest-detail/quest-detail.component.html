@@ -1,0 +1,48 @@
+<section class="quest-detail">
+  <a routerLink="/quests" class="quest-detail__back">← Retour aux quêtes</a>
+
+  <div class="pq-state" *ngIf="loading">
+    <div class="pq-spinner" aria-hidden="true"></div>
+    <p>Chargement de la quête…</p>
+  </div>
+
+  <div
+    class="pq-state pq-state--error"
+    *ngIf="!loading && errorMessage && !quest"
+  >
+    <p *ngIf="notFound">Quête introuvable</p>
+    <p>{{ errorMessage }}</p>
+    <button type="button" class="pq-btn pq-btn--ghost" (click)="goBack()">
+      Retour aux quêtes
+    </button>
+  </div>
+
+  <article class="quest-detail__sheet pq-card" *ngIf="!loading && quest">
+    <header class="quest-detail__header">
+      <h1 class="quest-detail__title">{{ quest.title }}</h1>
+      <div class="quest-detail__meta">
+        <span class="quest-detail__chip">{{ difficultyLabel(quest.difficulty) }}</span>
+        <span class="quest-detail__chip">{{ statusLabel(quest.status) }}</span>
+        <span class="quest-detail__reward">{{ quest.rewardPoints }} pts</span>
+      </div>
+    </header>
+
+    <p class="quest-detail__description" *ngIf="quest.description; else noDesc">
+      {{ quest.description }}
+    </p>
+    <ng-template #noDesc>
+      <p class="quest-detail__description quest-detail__description--empty">
+        Aucune description.
+      </p>
+    </ng-template>
+
+    <section class="quest-detail__pokemons" *ngIf="quest.pokemons?.length">
+      <h2 class="quest-detail__subtitle">Pokémon liés</h2>
+      <ul class="quest-detail__poke-list">
+        <li *ngFor="let pokemon of quest.pokemons">
+          <a [routerLink]="['/pokemon', pokemon.id]">{{ pokemon.name }}</a>
+        </li>
+      </ul>
+    </section>
+  </article>
+</section>

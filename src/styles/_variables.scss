@@ -1,0 +1,55 @@
+:root {
+  // Surfaces — thème sombre fantasy / RPG
+  --pq-bg: #0b1220;
+  --pq-surface: #121a2b;
+  --pq-surface-2: #1a2438;
+  --pq-surface-hover: #22304a;
+  --pq-border: rgba(148, 163, 184, 0.12);
+  --pq-border-strong: rgba(148, 163, 184, 0.22);
+
+  // Texte
+  --pq-text: #e8eef9;
+  --pq-text-muted: #94a3b8;
+  --pq-text-dim: #64748b;
+
+  // Accent or (énergie RPG, discrete)
+  --pq-accent: #f5c518;
+  --pq-accent-soft: rgba(245, 197, 24, 0.14);
+  --pq-accent-strong: rgba(245, 197, 24, 0.28);
+  --pq-danger: #ef4444;
+  --pq-success: #22c55e;
+  --pq-info: #38bdf8;
+
+  // Types Pokémon (prêts pour les pages métier)
+  --pq-type-normal: #a8a878;
+  --pq-type-fire: #f08030;
+  --pq-type-water: #6890f0;
+  --pq-type-grass: #78c850;
+  --pq-type-electric: #f8d030;
+  --pq-type-ice: #98d8d8;
+  --pq-type-fighting: #c03028;
+  --pq-type-poison: #a040a0;
+  --pq-type-ground: #e0c068;
+  --pq-type-flying: #a890f0;
+  --pq-type-psychic: #f85888;
+  --pq-type-bug: #a8b820;
+  --pq-type-rock: #b8a038;
+  --pq-type-ghost: #705898;
+  --pq-type-dragon: #7038f8;
+  --pq-type-dark: #705848;
+  --pq-type-steel: #b8b8d0;
+  --pq-type-fairy: #ee99ac;
+
+  // Layout
+  --pq-sidebar-width: 260px;
+  --pq-header-height: 64px;
+  --pq-radius: 12px;
+  --pq-radius-sm: 8px;
+  --pq-space: 1rem;
+  --pq-space-lg: 1.5rem;
+  --pq-transition: 180ms ease;
+
+  // Typographie
+  --pq-font: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+  --pq-font-display: 'Outfit', 'Segoe UI', system-ui, sans-serif;
+}

@@ -1,0 +1,58 @@
+<section class="poke-form">
+  <a
+    class="poke-form__back"
+    [routerLink]="isEditMode && pokemonId ? ['/pokemon', pokemonId] : ['/pokemon']"
+  >
+    ← Retour
+  </a>
+
+  <div class="pq-state" *ngIf="loading">
+    <div class="pq-spinner" aria-hidden="true"></div>
+    <p>Chargement…</p>
+  </div>
+
+  <form class="poke-form__card" *ngIf="!loading" [formGroup]="form" (ngSubmit)="submit()">
+    <header class="poke-form__header">
+      <h2>{{ title }}</h2>
+      <p class="text-muted">
+        Renseigne le numéro Pokédex, le nom, le type et l’illustration.
+      </p>
+    </header>
+
+    <div class="poke-form__grid">
+      <label class="poke-form__field">
+        <span>N° Pokédex (externalId)</span>
+        <input type="number" formControlName="externalId" min="1" />
+        <small *ngIf="form.controls.externalId.touched && form.controls.externalId.invalid">
+          Identifiant externe obligatoire (≥ 1).
+        </small>
+      </label>
+
+      <label class="poke-form__field">
+        <span>Nom</span>
+        <input type="text" formControlName="name" maxlength="100" />
+        <small *ngIf="form.controls.name.touched && form.controls.name.invalid">
+          Le nom est obligatoire.
+        </small>
+      </label>
+
+      <label class="poke-form__field">
+        <span>Type</span>
+        <input type="text" formControlName="type" placeholder="ex. Fire ou Grass/Poison" />
+      </label>
+
+      <label class="poke-form__field poke-form__field--full">
+        <span>URL de l’illustration</span>
+        <input type="url" formControlName="imageUrl" placeholder="https://…" />
+      </label>
+    </div>
+
+    <p class="poke-form__error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="poke-form__actions">
+      <button type="submit" class="pq-btn pq-btn--accent" [disabled]="saving">
+        {{ saving ? 'Enregistrement…' : isEditMode ? 'Enregistrer' : 'Créer' }}
+      </button>
+    </div>
+  </form>
+</section>

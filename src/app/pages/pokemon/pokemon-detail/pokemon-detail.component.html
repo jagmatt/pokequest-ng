@@ -1,0 +1,182 @@
+<section class="detail" [attr.data-type]="pokemon ? primaryTypeKey : null">
+  <a routerLink="/pokemon" class="detail__back">
+    <span class="detail__back-arrow" aria-hidden="true">←</span>
+    Retour au Pokédex
+  </a>
+
+  <div class="pq-state" *ngIf="loading">
+    <div class="pq-spinner" aria-hidden="true"></div>
+    <p>Chargement de la fiche…</p>
+  </div>
+
+  <div
+    class="pq-state pq-state--error"
+    *ngIf="!loading && errorMessage && !pokemon"
+  >
+    <p class="detail__error-title" *ngIf="notFound">Pokémon introuvable</p>
+    <p>{{ errorMessage }}</p>
+    <a routerLink="/pokemon" class="pq-btn pq-btn--ghost">Retour à la collection</a>
+  </div>
+
+  <ng-container *ngIf="!loading && pokemon">
+    <header class="detail__header">
+      <div class="detail__identity">
+        <p class="detail__number" *ngIf="pokemon.externalId">{{ pokedexNumber }}</p>
+        <h1 class="detail__name">{{ pokemon.name }}</h1>
+        <div class="detail__types" *ngIf="types.length; else noType">
+          <app-type-badge
+            *ngFor="let type of types"
+            [type]="type"
+            size="lg"
+          ></app-type-badge>
+        </div>
+        <ng-template #noType>
+          <span class="detail__no-type">Type inconnu</span>
+        </ng-template>
+      </div>
+
+      <div class="detail__actions detail__actions--header">
+        <a
+          class="pq-btn pq-btn--accent"
+          [routerLink]="['/pokemon', pokemon.id, 'edit']"
+        >
+          Modifier
+        </a>
+        <button
+          type="button"
+          class="pq-btn pq-btn--danger"
+          [disabled]="deleting"
+          (click)="deletePokemon()"
+        >
+          {{ deleting ? 'Suppression…' : 'Supprimer' }}
+        </button>
+      </div>
+    </header>
+
+    <p class="detail__alert" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="detail__stage">
+      <div class="detail__portal" aria-hidden="true">
+        <span class="detail__ring detail__ring--outer"></span>
+        <span class="detail__ring detail__ring--mid"></span>
+        <span class="detail__ring detail__ring--inner"></span>
+        <span class="detail__glow"></span>
+      </div>
+
+      <div class="detail__art">
+        <img
+          class="detail__image"
+          [src]="pokemon.imageUrl || 'assets/pokemon-placeholder.svg'"
+          [alt]="pokemon.name"
+          (error)="onImageError($event)"
+        />
+      </div>
+
+      <aside class="detail__info">
+        <h2 class="detail__section-title">Informations</h2>
+        <dl class="detail__facts">
+          <div class="detail__fact">
+            <dt>Identifiant</dt>
+            <dd>{{ pokemon.id }}</dd>
+          </div>
+          <div class="detail__fact">
+            <dt>N° Pokédex</dt>
+            <dd>{{ pokemon.externalId }}</dd>
+          </div>
+          <div class="detail__fact" *ngIf="pokemon.type">
+            <dt>Type(s)</dt>
+            <dd class="detail__fact-types">
+              <app-type-badge
+                *ngFor="let type of types"
+                [type]="type"
+                size="sm"
+              ></app-type-badge>
+            </dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+
+    <section class="detail__quests" aria-labelledby="related-quests-title">
+      <div class="detail__quests-head">
+        <h2 id="related-quests-title" class="detail__section-title">
+          Quêtes associées
+        </h2>
+        <p class="detail__quests-hint" *ngIf="!loadingQuests && !questsError">
+          {{ relatedQuests.length }}
+          quête{{ relatedQuests.length > 1 ? 's' : '' }}
+        </p>
+      </div>
+
+      <div class="detail__quests-loading" *ngIf="loadingQuests">
+        <div class="pq-spinner" aria-hidden="true"></div>
+        <p>Chargement des quêtes…</p>
+      </div>
+
+      <div class="detail__quests-error" *ngIf="!loadingQuests && questsError">
+        <p>{{ questsError }}</p>
+      </div>
+
+      <p
+        class="detail__quests-empty"
+        *ngIf="!loadingQuests && !questsError && relatedQuests.length === 0"
+      >
+        Aucune quête n’est encore liée à ce Pokémon.
+      </p>
+
+      <ul
+        class="detail__quest-list"
+        *ngIf="!loadingQuests && !questsError && relatedQuests.length"
+      >
+        <li *ngFor="let quest of relatedQuests; trackBy: trackByQuestId">
+          <a class="detail__quest" [routerLink]="['/quests', quest.id]">
+            <div class="detail__quest-main">
+              <h3 class="detail__quest-title">{{ quest.title }}</h3>
+              <div class="detail__quest-meta">
+                <span
+                  class="detail__quest-chip"
+                  [ngClass]="difficultyClass(quest.difficulty)"
+                >
+                  {{ difficultyLabel(quest.difficulty) }}
+                </span>
+                <span
+                  class="detail__quest-chip"
+                  [ngClass]="statusClass(quest.status)"
+                >
+                  {{ statusLabel(quest.status) }}
+                </span>
+              </div>
+            </div>
+            <div class="detail__quest-reward" *ngIf="quest.rewardPoints != null">
+              <span class="detail__quest-reward-value">{{ quest.rewardPoints }}</span>
+              <span class="detail__quest-reward-label">pts</span>
+            </div>
+            <span class="detail__quest-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <footer class="detail__footer">
+      <div class="detail__actions">
+        <a
+          class="pq-btn pq-btn--accent"
+          [routerLink]="['/pokemon', pokemon.id, 'edit']"
+        >
+          Modifier
+        </a>
+        <button
+          type="button"
+          class="pq-btn pq-btn--danger"
+          [disabled]="deleting"
+          (click)="deletePokemon()"
+        >
+          {{ deleting ? 'Suppression…' : 'Supprimer' }}
+        </button>
+        <a routerLink="/pokemon" class="pq-btn pq-btn--ghost">
+          Retour à la collection
+        </a>
+      </div>
+    </footer>
+  </ng-container>
+</section>
