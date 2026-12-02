@@ -1,3 +1,123 @@
-<section class="page-stub pq-card">
-  <p class="text-muted">Zone Mes Quêtes — contenu métier à venir.</p>
+<section class="quests">
+  <header class="quests__hero">
+    <div class="quests__intro">
+      <p class="quests__eyebrow">Aventure</p>
+      <h2 class="quests__title">Mes quêtes</h2>
+      <p class="quests__subtitle">
+        Découvre tes missions, suis ta progression et gagne des points.
+      </p>
+    </div>
+
+    <div class="quests__actions">
+      <div class="quests__count" *ngIf="status !== 'error'">
+        <span class="quests__count-value">{{ filteredQuests.length }}</span>
+        <span class="quests__count-label">Quêtes</span>
+      </div>
+      <a routerLink="/quests/new" class="pq-btn pq-btn--accent">
+        <span aria-hidden="true">+</span>
+        Ajouter
+      </a>
+    </div>
+  </header>
+
+  <div class="quests__toolbar">
+    <div class="quests__search">
+      <span class="quests__search-icon" aria-hidden="true"></span>
+      <input
+        class="quests__search-input"
+        type="search"
+        placeholder="Rechercher une quête…"
+        [formControl]="searchControl"
+        autocomplete="off"
+      />
+      <button
+        *ngIf="searchControl.value"
+        type="button"
+        class="quests__search-clear"
+        (click)="searchControl.setValue('')"
+      >
+        Réinitialiser
+      </button>
+    </div>
+
+    <div class="quests__filter-row">
+      <button
+        type="button"
+        class="quests__chip"
+        [class.is-active]="selectedStatus === null"
+        (click)="selectStatus(null)"
+      >
+        Tous les statuts
+      </button>
+      <button
+        *ngFor="let option of statusOptions"
+        type="button"
+        class="quests__chip"
+        [class.is-active]="selectedStatus === option.value"
+        (click)="selectStatus(option.value)"
+      >
+        {{ option.label }}
+      </button>
+    </div>
+  </div>
+
+  <div class="pq-state" *ngIf="status === 'loading'">
+    <div class="pq-spinner" aria-hidden="true"></div>
+    <p>Chargement des quêtes…</p>
+  </div>
+
+  <div class="pq-state pq-state--error" *ngIf="status === 'error'">
+    <p>{{ errorMessage || 'Impossible de charger les quêtes.' }}</p>
+    <button type="button" class="pq-btn pq-btn--ghost" (click)="retry()">Réessayer</button>
+  </div>
+
+  <div class="pq-state" *ngIf="status === 'empty'">
+    <p>Tu n’as pas encore de quête.</p>
+    <a routerLink="/quests/new" class="pq-btn pq-btn--accent">Créer une quête</a>
+  </div>
+
+  <div class="pq-state" *ngIf="status === 'no-results'">
+    <p>Aucune quête ne correspond à ta recherche.</p>
+    <button type="button" class="pq-btn pq-btn--ghost" (click)="resetFilters()">
+      Effacer les filtres
+    </button>
+  </div>
+
+  <div class="quests__grid" *ngIf="status === 'ready'">
+    <article
+      class="quests__card"
+      *ngFor="let quest of filteredQuests; trackBy: trackById"
+    >
+      <div class="quests__card-top">
+        <span class="quests__icon" aria-hidden="true">✦</span>
+        <span class="quests__reward">{{ quest.rewardPoints }} pts</span>
+      </div>
+
+      <h3 class="quests__card-title">
+        <a [routerLink]="['/quests', quest.id]">{{ quest.title }}</a>
+      </h3>
+      <p class="quests__description" *ngIf="quest.description; else noDescription">
+        {{ quest.description }}
+      </p>
+      <ng-template #noDescription>
+        <p class="quests__description quests__description--empty">Aucune description.</p>
+      </ng-template>
+
+      <div class="quests__meta">
+        <span class="quests__badge" [ngClass]="'quests__badge--' + quest.difficulty.toLowerCase()">
+          {{ difficultyLabel(quest.difficulty) }}
+        </span>
+        <span class="quests__badge" [ngClass]="'quests__badge--' + quest.status.toLowerCase()">
+          {{ statusLabel(quest.status) }}
+        </span>
+      </div>
+
+      <div class="quests__links">
+        <a class="quests__details" [routerLink]="['/quests', quest.id]">
+          Voir la quête <span aria-hidden="true">→</span>
+        </a>
+        <a class="quests__edit" [routerLink]="['/quests', quest.id, 'edit']">Modifier</a>
+      </div>
+    </article>
+  </div>
 </section>

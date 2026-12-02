@@ -1,0 +1,69 @@
+<section class="quest-form">
+  <a
+    class="quest-form__back"
+    [routerLink]="isEditMode && questId ? ['/quests', questId] : ['/quests']"
+  >
+    ← Retour
+  </a>
+
+  <div class="pq-state" *ngIf="loading">
+    <div class="pq-spinner" aria-hidden="true"></div>
+    <p>Chargement…</p>
+  </div>
+
+  <form class="quest-form__card" *ngIf="!loading" [formGroup]="form" (ngSubmit)="submit()">
+    <header class="quest-form__header">
+      <h2>{{ title }}</h2>
+      <p class="text-muted">Renseigne les informations de ta quête et sa récompense.</p>
+    </header>
+
+    <div class="quest-form__grid">
+      <label class="quest-form__field quest-form__field--full">
+        <span>Titre</span>
+        <input type="text" formControlName="title" maxlength="100" />
+        <small *ngIf="form.controls.title.touched && form.controls.title.invalid">
+          Le titre est obligatoire (100 caractères maximum).
+        </small>
+      </label>
+
+      <label class="quest-form__field quest-form__field--full">
+        <span>Description</span>
+        <textarea formControlName="description" rows="4" maxlength="1000"></textarea>
+      </label>
+
+      <label class="quest-form__field">
+        <span>Difficulté</span>
+        <select formControlName="difficulty">
+          <option *ngFor="let difficulty of difficulties" [ngValue]="difficulty">
+            {{ difficultyLabel(difficulty) }}
+          </option>
+        </select>
+      </label>
+
+      <label class="quest-form__field">
+        <span>Statut</span>
+        <select formControlName="status">
+          <option *ngFor="let status of statuses" [ngValue]="status">
+            {{ statusLabel(status) }}
+          </option>
+        </select>
+      </label>
+
+      <label class="quest-form__field">
+        <span>Points de récompense</span>
+        <input type="number" formControlName="rewardPoints" min="0" step="1" />
+        <small *ngIf="form.controls.rewardPoints.touched && form.controls.rewardPoints.invalid">
+          La récompense doit être supérieure ou égale à 0.
+        </small>
+      </label>
+    </div>
+
+    <p class="quest-form__error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+    <div class="quest-form__actions">
+      <button type="submit" class="pq-btn pq-btn--accent" [disabled]="saving">
+        {{ saving ? 'Enregistrement…' : isEditMode ? 'Enregistrer' : 'Créer' }}
+      </button>
+    </div>
+  </form>
+</section>
