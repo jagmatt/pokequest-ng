@@ -1,3 +1,23 @@
-<section class="page-stub pq-card">
-  <p class="text-muted">Zone Mes Quêtes — contenu métier à venir.</p>
+<section class="pokedex">
+  <header class="pokedex__hero">
+    <div class="pokedex__intro">
+      <p class="pokedex__eyebrow">Collection</p>
+      <h2 class="pokedex__title">Mes Quêtes</h2>
+      <p class="pokedex__subtitle">
+        Explore tes quêtes, filtre chaque quête.
+      </p>
+    </div>
+
+    <div class="pokedex__actions">
+      <div class="pokedex__count" *ngIf="status !== 'error'">
+        <span class="pokedex__count-value">{{ totalCount }}</span>
+        <span class="pokedex__count-label">Pokémon</span>
+      </div>
+
+      <a routerLink="/quest/new" class="pq-btn pq-btn--accent">
+        <span aria-hidden="true">+</span>
+        Ajouter
+      </a>
+    </div>
+  </header>
 </section>
