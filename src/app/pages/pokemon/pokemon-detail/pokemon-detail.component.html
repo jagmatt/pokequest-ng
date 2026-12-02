@@ -158,16 +158,16 @@
     </section>
 
     <footer class="detail__footer">
-      <div class="detail__actions">
+      <div class="detail__actions detail__actions--footer">
         <a
-          class="pq-btn pq-btn--accent"
+          class="pq-btn pq-btn--accent detail__mobile-only"
           [routerLink]="['/pokemon', pokemon.id, 'edit']"
         >
           Modifier
         </a>
         <button
           type="button"
-          class="pq-btn pq-btn--danger"
+          class="pq-btn pq-btn--danger detail__mobile-only"
           [disabled]="deleting"
           (click)="deletePokemon()"
         >

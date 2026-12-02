@@ -88,6 +88,16 @@ export class PokemonFormComponent implements OnInit, OnDestroy {
     this.destroy$.complete();
   }
 
+  readonly placeholder = 'assets/pokemon-placeholder.svg';
+
+  get previewUrl(): string {
+    return this.form.controls.imageUrl.value.trim() || this.placeholder;
+  }
+
+  onPreviewError(event: Event): void {
+    (event.target as HTMLImageElement).src = this.placeholder;
+  }
+
   get title(): string {
     return this.isEditMode ? 'Modifier le Pokémon' : 'Ajouter un Pokémon';
   }

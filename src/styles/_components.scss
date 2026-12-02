@@ -36,6 +36,7 @@
   padding: 0.7rem 1rem;
   border-radius: var(--pq-radius-sm);
   font-weight: 700;
+  min-block-size: 2.5rem;
   border: 1px solid transparent;
   transition: filter var(--pq-transition), transform var(--pq-transition), opacity var(--pq-transition);
 
@@ -78,5 +79,59 @@
 @keyframes pq-spin {
   to {
     transform: rotate(360deg);
+  }
+}
+
+// En-tête de page partagé (dashboard, quêtes)
+.pq-page-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+
+  &__eyebrow {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--pq-accent);
+    margin-bottom: 0.4rem;
+  }
+
+  &__title {
+    font-size: clamp(1.75rem, 1.4rem + 0.8vw, 2.25rem);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  &__subtitle {
+    max-width: 36rem;
+    color: var(--pq-text-muted);
+  }
+}
+
+// Pastille statut / difficulté
+.pq-chip {
+  display: inline-flex;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--pq-surface-2);
+  border: 1px solid var(--pq-border);
+  color: var(--pq-text-muted);
+
+  &--available { color: var(--pq-info); border-color: rgba(56, 189, 248, 0.35); }
+  &--in_progress { color: var(--pq-accent); border-color: var(--pq-accent-strong); }
+  &--completed { color: var(--pq-success); border-color: rgba(34, 197, 94, 0.35); }
+  &--easy { color: var(--pq-success); }
+  &--medium { color: var(--pq-accent); }
+  &--hard { color: var(--pq-danger); }
+}
+
+@media (pointer: coarse) {
+  .pq-btn {
+    min-block-size: 2.75rem;
   }
 }
