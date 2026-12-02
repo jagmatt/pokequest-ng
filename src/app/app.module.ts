@@ -17,6 +17,7 @@ import { QuestsComponent } from './pages/quests/quests.component';
 import { QuestDetailComponent } from './pages/quests/quest-detail/quest-detail.component';
 import { TypeBadgeComponent } from './shared/type-badge/type-badge.component';
 import { ApiErrorInterceptor } from './core/interceptors/api-error.interceptor';
+import { QuestFormComponent } from './pages/quest-form/quest-form.component';
 
 @NgModule({
   declarations: [
@@ -32,6 +33,7 @@ import { ApiErrorInterceptor } from './core/interceptors/api-error.interceptor';
     QuestsComponent,
     QuestDetailComponent,
     TypeBadgeComponent,
+    QuestFormComponent,
   ],
   imports: [
     BrowserModule,

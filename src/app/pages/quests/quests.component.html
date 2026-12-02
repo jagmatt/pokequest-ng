@@ -1,3 +1,24 @@
-<section class="page-stub pq-card">
-  <p class="text-muted">Zone Mes Quêtes — contenu métier à venir.</p>
-</section>
+
+
+<header class="quests__hero">
+  <div class="quests__intro">
+    <p class="quests__eyebrow">Collection</p>
+    <h2 class="quests__title">Mes Quêtest</h2>
+    <p class="quests__subtitle">
+      Explore tes quêtes.
+    </p>
+  </div>
+
+  <div class="quests__actions">
+    <div class="quests__count" *ngIf="status !== 'error'">
+      <span class="quests__count-value">{{ totalCount }}</span>
+      <span class="quests__count-label">Quête</span>
+    </div>
+
+    <a routerLink="/quests/new" class="pq-btn pq-btn--accent">
+      <span aria-hidden="true">+</span>
+      Ajouter
+    </a>
+  </div>
+</header>
+
