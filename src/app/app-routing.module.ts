@@ -7,6 +7,7 @@ import { PokemonDetailComponent } from './pages/pokemon/pokemon-detail/pokemon-d
 import { PokemonFormComponent } from './pages/pokemon/pokemon-form/pokemon-form.component';
 import { QuestsComponent } from './pages/quests/quests.component';
 import { QuestDetailComponent } from './pages/quests/quest-detail/quest-detail.component';
+import {QuestFormComponent} from "./pages/quests/quest-form/quest-form.component";
 
 const routes: Routes = [
   {
@@ -48,6 +49,11 @@ const routes: Routes = [
         path: 'quests/:id',
         component: QuestDetailComponent,
         data: { title: 'Détail quête' },
+      },
+      {
+        path: 'quests/new',
+        component: QuestFormComponent,
+        data: { title: 'Ajouter une Quête' },
       },
     ],
   },
