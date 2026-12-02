@@ -1,3 +1,36 @@
-<section class="page-stub pq-card">
-  <p class="text-muted">Zone Mes Quêtes — contenu métier à venir.</p>
-</section>
+<header class="pokedex__hero">
+    <div class="pokedex__intro">
+      <p class="pokedex__eyebrow">Collection</p>
+      <h2 class="pokedex__title">Mon Pokédex</h2>
+      <p class="pokedex__subtitle">
+        Explore tes quêtes et recherche une quête.
+      </p>
+    </div>
+
+    <div class="pokedex__actions">
+
+      <a routerLink="/quests/new" class="pq-btn pq-btn--accent">
+        <span aria-hidden="true">+</span>
+        Ajouter
+      </a>
+    </div>
+
+    <div class="quest__search">
+      <span class="quest__search-icon" aria-hidden="true"></span>
+      <input
+        class="quest__search-input"
+        type="search"
+        placeholder="Rechercher par nom…"
+        [formControl]="searchControl"
+        autocomplete="off"
+      />
+      <button
+        *ngIf="searchControl.value"
+        type="button"
+        class="quest__search-clear"
+        (click)="resetSearch()"
+      >
+        Réinitialiser
+      </button>
+    </div>
+  </header>

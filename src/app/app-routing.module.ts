@@ -49,6 +49,11 @@ const routes: Routes = [
         component: QuestDetailComponent,
         data: { title: 'Détail quête' },
       },
+      {
+        path: 'quests/new',
+        component: QuestFormComponent,
+        data: { title: 'Ajouter une quête' },
+      },
     ],
   },
   { path: '**', redirectTo: 'dashboard' },
