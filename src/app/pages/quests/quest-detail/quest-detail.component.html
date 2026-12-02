@@ -19,13 +19,34 @@
 
   <article class="quest-detail__sheet pq-card" *ngIf="!loading && quest">
     <header class="quest-detail__header">
-      <h1 class="quest-detail__title">{{ quest.title }}</h1>
+      <div class="quest-detail__heading">
+        <h1 class="quest-detail__title">{{ quest.title }}</h1>
+        <div class="quest-detail__actions">
+          <a class="pq-btn pq-btn--accent" [routerLink]="['/quests', quest.id, 'edit']">
+            Modifier
+          </a>
+          <button
+            type="button"
+            class="pq-btn pq-btn--danger"
+            [disabled]="deleting"
+            (click)="deleteQuest()"
+          >
+            {{ deleting ? 'Suppression…' : 'Supprimer' }}
+          </button>
+        </div>
+      </div>
       <div class="quest-detail__meta">
-        <span class="quest-detail__chip">{{ difficultyLabel(quest.difficulty) }}</span>
-        <span class="quest-detail__chip">{{ statusLabel(quest.status) }}</span>
+        <span class="quest-detail__chip quest-detail__chip--diff-{{ cssKey(quest.difficulty) }}">
+          {{ difficultyLabel(quest.difficulty) }}
+        </span>
+        <span class="quest-detail__chip quest-detail__chip--status-{{ cssKey(quest.status) }}">
+          {{ statusLabel(quest.status) }}
+        </span>
         <span class="quest-detail__reward">{{ quest.rewardPoints }} pts</span>
       </div>
     </header>
+
+    <p class="quest-detail__alert" *ngIf="errorMessage">{{ errorMessage }}</p>
 
     <p class="quest-detail__description" *ngIf="quest.description; else noDesc">
       {{ quest.description }}
@@ -36,13 +57,70 @@
       </p>
     </ng-template>
 
-    <section class="quest-detail__pokemons" *ngIf="quest.pokemons?.length">
-      <h2 class="quest-detail__subtitle">Pokémon liés</h2>
-      <ul class="quest-detail__poke-list">
-        <li *ngFor="let pokemon of quest.pokemons">
-          <a [routerLink]="['/pokemon', pokemon.id]">{{ pokemon.name }}</a>
+    <section class="quest-detail__pokemons">
+      <h2 class="quest-detail__subtitle">
+        Pokémon liés ({{ quest.pokemons?.length || 0 }})
+      </h2>
+
+      <ul class="quest-detail__poke-list" *ngIf="quest.pokemons?.length; else noPokemon">
+        <li *ngFor="let pokemon of quest.pokemons; trackBy: trackByPokemonId">
+          <a [routerLink]="['/pokemon', pokemon.id]">
+            <img *ngIf="pokemon.imageUrl" [src]="pokemon.imageUrl" alt="" loading="lazy" />
+            {{ pokemon.name }}
+          </a>
+          <button
+            type="button"
+            class="quest-detail__remove"
+            [disabled]="pendingPokemonId !== null"
+            (click)="removePokemon(pokemon)"
+            [attr.aria-label]="'Retirer ' + pokemon.name"
+            title="Retirer de la quête"
+          >
+            ×
+          </button>
         </li>
       </ul>
+      <ng-template #noPokemon>
+        <p class="quest-detail__description quest-detail__description--empty">
+          Aucun Pokémon n’est lié à cette quête.
+        </p>
+      </ng-template>
+
+      <div class="quest-detail__picker">
+        <input
+          class="quest-detail__picker-input"
+          type="search"
+          placeholder="Ajouter un Pokémon (rechercher par nom)…"
+          [formControl]="pokemonSearch"
+          (focus)="loadPokemons()"
+          autocomplete="off"
+        />
+
+        <p class="quest-detail__picker-hint" *ngIf="loadingPokemons">Chargement des Pokémon…</p>
+
+        <ul class="quest-detail__suggestions" *ngIf="suggestions.length">
+          <li *ngFor="let pokemon of suggestions; trackBy: trackByPokemonId">
+            <button
+              type="button"
+              [disabled]="pendingPokemonId !== null"
+              (click)="addPokemon(pokemon)"
+            >
+              <img *ngIf="pokemon.imageUrl" [src]="pokemon.imageUrl" alt="" loading="lazy" />
+              <span class="quest-detail__suggestion-name">{{ pokemon.name }}</span>
+              <span class="quest-detail__suggestion-num">#{{ pokemon.externalId }}</span>
+            </button>
+          </li>
+        </ul>
+
+        <p
+          class="quest-detail__picker-hint"
+          *ngIf="allPokemons && pokemonSearch.value.trim() && !suggestions.length"
+        >
+          Aucun Pokémon ne correspond.
+        </p>
+      </div>
+
+      <p class="quest-detail__alert" *ngIf="pokemonError">{{ pokemonError }}</p>
     </section>
   </article>
 </section>

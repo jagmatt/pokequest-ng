@@ -1,0 +1,99 @@
+.quest-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  max-width: 720px;
+
+  &__back {
+    align-self: flex-start;
+    color: var(--pq-text-muted);
+    font-size: 0.9rem;
+
+    &:hover {
+      color: var(--pq-text);
+    }
+  }
+
+  &__card {
+    background: var(--pq-surface);
+    border: 1px solid var(--pq-border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+
+  &__header h2 {
+    margin-bottom: 0.35rem;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  &__field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+
+    span {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--pq-text-muted);
+    }
+
+    input,
+    select,
+    textarea {
+      padding: 0.7rem 0.85rem;
+      border-radius: var(--pq-radius-sm);
+      border: 1px solid var(--pq-border);
+      background: var(--pq-surface-2);
+      color: var(--pq-text);
+      font: inherit;
+      outline: none;
+
+      &:focus {
+        border-color: var(--pq-accent-strong);
+        box-shadow: 0 0 0 3px var(--pq-accent-soft);
+      }
+
+      &:disabled {
+        opacity: 0.65;
+      }
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 6rem;
+    }
+
+    small {
+      color: #fecaca;
+      font-size: 0.75rem;
+    }
+
+    &--full {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__error {
+    color: #fecaca;
+    font-size: 0.9rem;
+  }
+
+  &__actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+@media (max-width: 640px) {
+  .quest-form__grid {
+    grid-template-columns: 1fr;
+  }
+}
