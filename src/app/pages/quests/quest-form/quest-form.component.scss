@@ -45,7 +45,9 @@
       color: var(--pq-text-muted);
     }
 
-    input {
+    input,
+    select,
+    textarea {
       padding: 0.7rem 0.85rem;
       border-radius: var(--pq-radius-sm);
       border: 1px solid var(--pq-border);
@@ -72,6 +74,11 @@
       grid-column: 1 / -1;
     }
   }
+
+    textarea {
+      resize: vertical;
+      font-family: inherit;
+    }
 
   &__error {
     color: #fecaca;

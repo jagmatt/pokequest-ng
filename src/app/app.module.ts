@@ -1,7 +1,8 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { HTTP_INTERCEPTORS, HttpClientModule } from '@angular/common/http';
-import { ReactiveFormsModule } from '@angular/forms';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
 
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
@@ -15,6 +16,7 @@ import { PokemonDetailComponent } from './pages/pokemon/pokemon-detail/pokemon-d
 import { PokemonFormComponent } from './pages/pokemon/pokemon-form/pokemon-form.component';
 import { QuestsComponent } from './pages/quests/quests.component';
 import { QuestDetailComponent } from './pages/quests/quest-detail/quest-detail.component';
+import { QuestFormComponent } from './pages/quests/quest-form/quest-form.component';
 import { TypeBadgeComponent } from './shared/type-badge/type-badge.component';
 import { ApiErrorInterceptor } from './core/interceptors/api-error.interceptor';
 
@@ -31,12 +33,15 @@ import { ApiErrorInterceptor } from './core/interceptors/api-error.interceptor';
     PokemonFormComponent,
     QuestsComponent,
     QuestDetailComponent,
+    QuestFormComponent,
     TypeBadgeComponent,
   ],
   imports: [
     BrowserModule,
     HttpClientModule,
     ReactiveFormsModule,
+    FormsModule,
+    RouterLink,
     AppRoutingModule,
   ],
   providers: [

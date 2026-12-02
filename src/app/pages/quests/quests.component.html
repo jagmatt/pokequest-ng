@@ -1,36 +1,143 @@
-<header class="pokedex__hero">
-    <div class="pokedex__intro">
-      <p class="pokedex__eyebrow">Collection</p>
-      <h2 class="pokedex__title">Mon Pokédex</h2>
-      <p class="pokedex__subtitle">
-        Explore tes quêtes et recherche une quête.
+<section class="quests">
+  <header class="quests__hero">
+    <div class="quests__intro">
+      <p class="quests__eyebrow">Quêtes</p>
+      <h2 class="quests__title">Mes Quêtes</h2>
+      <p class="quests__subtitle">
+        Explore tes quêtes, filtre par difficulté ou statut et ouvre la fiche de chacune.
       </p>
     </div>
 
-    <div class="pokedex__actions">
+    <div class="quests__actions">
+      <div class="quests__count" *ngIf="status !== 'error'">
+        <span class="quests__count-value">{{ totalCount }}</span>
+        <span class="quests__count-label">Quêtes</span>
+      </div>
 
       <a routerLink="/quests/new" class="pq-btn pq-btn--accent">
         <span aria-hidden="true">+</span>
         Ajouter
       </a>
     </div>
+  </header>
 
-    <div class="quest__search">
-      <span class="quest__search-icon" aria-hidden="true"></span>
+  <div class="quests__toolbar">
+    <div class="quests__search">
+      <span class="quests__search-icon" aria-hidden="true"></span>
       <input
-        class="quest__search-input"
+        class="quests__search-input"
         type="search"
-        placeholder="Rechercher par nom…"
+        placeholder="Rechercher par titre…"
         [formControl]="searchControl"
         autocomplete="off"
       />
       <button
         *ngIf="searchControl.value"
         type="button"
-        class="quest__search-clear"
+        class="quests__search-clear"
         (click)="resetSearch()"
       >
         Réinitialiser
       </button>
     </div>
-  </header>
+
+    <div class="quests__filters">
+      <div class="quests__filter-row">
+        <button
+          type="button"
+          class="quests__chip"
+          [class.is-active]="selectedDifficulty === null"
+          (click)="selectDifficulty(null)"
+        >
+          Toutes les difficultés
+        </button>
+
+        <button
+          *ngFor="let difficulty of difficulties"
+          type="button"
+          class="quests__chip"
+          [class.is-active]="selectedDifficulty === difficulty"
+          (click)="selectDifficulty(difficulty)"
+        >
+          {{ difficulty }}
+        </button>
+      </div>
+
+      <div class="quests__filter-row">
+        <button
+          type="button"
+          class="quests__chip"
+          [class.is-active]="selectedStatus === null"
+          (click)="selectStatus(null)"
+        >
+          Tous les statuts
+        </button>
+
+        <button
+          *ngFor="let questStatus of statuses"
+          type="button"
+          class="quests__chip"
+          [class.is-active]="selectedStatus === questStatus"
+          (click)="selectStatus(questStatus)"
+        >
+          {{ questStatus }}
+        </button>
+      </div>
+
+      <button
+        *ngIf="selectedDifficulty || selectedStatus"
+        type="button"
+        class="quests__reset-filters"
+        (click)="resetFilters()"
+      >
+        Réinitialiser les filtres
+      </button>
+    </div>
+  </div>
+
+  <div class="pq-state" *ngIf="status === 'loading'">
+    <div class="pq-spinner" aria-hidden="true"></div>
+    <p>Chargement des quêtes…</p>
+  </div>
+
+  <div class="pq-state pq-state--error" *ngIf="status === 'error'">
+    <p>{{ errorMessage || 'Impossible de charger les quêtes.' }}</p>
+    <button type="button" class="pq-btn pq-btn--ghost" (click)="retry()">Réessayer</button>
+  </div>
+
+  <div class="pq-state" *ngIf="status === 'empty'">
+    <p>Aucune quête pour le moment.</p>
+    <a routerLink="/quests/new" class="pq-btn pq-btn--accent">Ajouter une quête</a>
+  </div>
+
+  <div class="pq-state" *ngIf="status === 'no-results'">
+    <p>Aucune quête ne correspond à ta recherche.</p>
+    <button type="button" class="pq-btn pq-btn--ghost" (click)="resetAll()">
+      Effacer recherche et filtres
+    </button>
+  </div>
+
+  <div class="quests__grid" *ngIf="status === 'ready'">
+    <a
+      class="quests__card-link"
+      *ngFor="let quest of quests; trackBy: trackById"
+      [routerLink]="['/quests', quest.id]"
+    >
+      <article class="quest-card">
+        <header class="quest-card__header">
+          <h3 class="quest-card__title">{{ quest.title }}</h3>
+          <span class="quest-card__reward">+{{ quest.rewardPoints }} pts</span>
+        </header>
+
+        <p class="quest-card__description" *ngIf="quest.description">
+          {{ quest.description }}
+        </p>
+
+        <footer class="quest-card__footer">
+          <span class="quest-card__tag quest-card__tag--difficulty">{{ quest.difficulty }}</span>
+          <span class="quest-card__tag quest-card__tag--status">{{ quest.status }}</span>
+        </footer>
+      </article>
+    </a>
+  </div>
+</section>

@@ -3,8 +3,10 @@ import { FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Subject, catchError, of, switchMap, takeUntil } from 'rxjs';
 import { ApiException } from '../../../core/models/api-error.model';
-import { PokemonRequest } from '../../../core/models/pokemon.model';
-import { PokemonService } from '../../../core/services/pokemon.service';
+import { QuestRequest } from '../../../core/models/quest.model';
+import { Difficulty } from '../../../core/enums/difficulty.enum';
+import { QuestStatus } from '../../../core/enums/quest-status.enum';
+import { QuestService } from '../../../core/services/quest.service';
 
 @Component({
   selector: 'app-quest-form',
@@ -12,15 +14,19 @@ import { PokemonService } from '../../../core/services/pokemon.service';
   styleUrls: ['./quest-form.component.scss'],
 })
 export class QuestFormComponent implements OnInit, OnDestroy {
+  readonly difficulties: Difficulty[] = Object.values(Difficulty);
+  readonly statuses: QuestStatus[] = Object.values(QuestStatus);
+
   readonly form = this.fb.nonNullable.group({
-    externalId: [1, [Validators.required, Validators.min(1)]],
-    name: ['', [Validators.required, Validators.maxLength(100)]],
-    type: [''],
-    imageUrl: [''],
+    title: ['', [Validators.required, Validators.maxLength(100)]],
+    description: ['', Validators.maxLength(2000)],
+    difficulty: [Difficulty.EASY, Validators.required],
+    status: [QuestStatus.AVAILABLE, Validators.required],
+    rewardPoints: [0, [Validators.required, Validators.min(0)]],
   });
 
   isEditMode = false;
-  pokemonId: number | null = null;
+  questId: number | null = null;
   loading = false;
   saving = false;
   errorMessage: string | null = null;
@@ -31,7 +37,7 @@ export class QuestFormComponent implements OnInit, OnDestroy {
     private readonly fb: FormBuilder,
     private readonly route: ActivatedRoute,
     private readonly router: Router,
-    private readonly pokemonService: PokemonService
+    private readonly questService: QuestService
   ) {}
 
   ngOnInit(): void {
@@ -41,45 +47,42 @@ export class QuestFormComponent implements OnInit, OnDestroy {
           const idParam = params.get('id');
           if (!idParam) {
             this.isEditMode = false;
-            this.pokemonId = null;
+            this.questId = null;
             this.loading = false;
             return of(null);
           }
 
           const id = Number(idParam);
           this.isEditMode = true;
-          this.pokemonId = id;
+          this.questId = id;
           this.loading = true;
           this.errorMessage = null;
 
-          return this.pokemonService.findById(id).pipe(
+          return this.questService.findById(id).pipe(
             catchError((error: unknown) => {
               this.errorMessage =
                 error instanceof ApiException
                   ? error.message
-                  : 'Impossible de charger ce Pokémon.';
+                  : 'Impossible de charger cette quête.';
               return of(null);
             })
           );
         }),
         takeUntil(this.destroy$)
       )
-      .subscribe((pokemon) => {
+      .subscribe((quest) => {
         this.loading = false;
-        if (!pokemon) {
+        if (!quest) {
           return;
         }
 
         this.form.patchValue({
-          externalId: pokemon.externalId,
-          name: pokemon.name,
-          type: pokemon.type ?? '',
-          imageUrl: pokemon.imageUrl ?? '',
+          title: quest.title,
+          description: quest.description ?? '',
+          difficulty: quest.difficulty,
+          status: quest.status,
+          rewardPoints: quest.rewardPoints,
         });
-
-        if (this.isEditMode) {
-          this.form.controls.externalId.disable();
-        }
       });
   }
 
@@ -89,7 +92,7 @@ export class QuestFormComponent implements OnInit, OnDestroy {
   }
 
   get title(): string {
-    return this.isEditMode ? 'Modifier le Pokémon' : 'Ajouter un Pokémon';
+    return this.isEditMode ? 'Modifier la quête' : 'Ajouter une quête';
   }
 
   submit(): void {
@@ -99,25 +102,26 @@ export class QuestFormComponent implements OnInit, OnDestroy {
     }
 
     const raw = this.form.getRawValue();
-    const payload: PokemonRequest = {
-      externalId: Number(raw.externalId),
-      name: raw.name.trim(),
-      type: raw.type.trim() ? raw.type.trim() : null,
-      imageUrl: raw.imageUrl.trim() ? raw.imageUrl.trim() : null,
+    const payload: QuestRequest = {
+      title: raw.title.trim(),
+      description: raw.description.trim() ? raw.description.trim() : null,
+      difficulty: raw.difficulty,
+      status: raw.status,
+      rewardPoints: Number(raw.rewardPoints),
     };
 
     this.saving = true;
     this.errorMessage = null;
 
     const request$ =
-      this.isEditMode && this.pokemonId !== null
-        ? this.pokemonService.update(this.pokemonId, payload)
-        : this.pokemonService.create(payload);
+      this.isEditMode && this.questId !== null
+        ? this.questService.update(this.questId, payload)
+        : this.questService.create(payload);
 
     request$.pipe(takeUntil(this.destroy$)).subscribe({
-      next: (pokemon) => {
+      next: (quest) => {
         this.saving = false;
-        this.router.navigate(['/pokemon', pokemon.id]);
+        this.router.navigate(['/quests', quest.id]);
       },
       error: (error: unknown) => {
         this.saving = false;

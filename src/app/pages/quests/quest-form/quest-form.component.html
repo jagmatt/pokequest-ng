@@ -1,7 +1,7 @@
 <section class="poke-form">
   <a
     class="poke-form__back"
-    [routerLink]="isEditMode && pokemonId ? ['/pokemon', pokemonId] : ['/pokemon']"
+    [routerLink]="isEditMode && questId ? ['/quests', questId] : ['/quests']"
   >
     ← Retour
   </a>
@@ -15,35 +15,55 @@
     <header class="poke-form__header">
       <h2>{{ title }}</h2>
       <p class="text-muted">
-        Renseigne le numéro Pokédex, le nom, le type et l’illustration.
+        Renseigne le titre, la description, la difficulté, le statut et la récompense.
       </p>
     </header>
 
     <div class="poke-form__grid">
-      <label class="poke-form__field">
-        <span>N° Pokédex (externalId)</span>
-        <input type="number" formControlName="externalId" min="1" />
-        <small *ngIf="form.controls.externalId.touched && form.controls.externalId.invalid">
-          Identifiant externe obligatoire (≥ 1).
+      <label class="poke-form__field poke-form__field--full">
+        <span>Titre</span>
+        <input type="text" formControlName="title" maxlength="100" />
+        <small *ngIf="form.controls.title.touched && form.controls.title.invalid">
+          Le titre est obligatoire (100 caractères max).
         </small>
-      </label>
-
-      <label class="poke-form__field">
-        <span>Nom</span>
-        <input type="text" formControlName="name" maxlength="100" />
-        <small *ngIf="form.controls.name.touched && form.controls.name.invalid">
-          Le nom est obligatoire.
-        </small>
-      </label>
-
-      <label class="poke-form__field">
-        <span>Type</span>
-        <input type="text" formControlName="type" placeholder="ex. Fire ou Grass/Poison" />
       </label>
 
       <label class="poke-form__field poke-form__field--full">
-        <span>URL de l’illustration</span>
-        <input type="url" formControlName="imageUrl" placeholder="https://…" />
+        <span>Description</span>
+        <textarea
+          formControlName="description"
+          rows="4"
+          placeholder="Décris l’objectif de la quête…"
+        ></textarea>
+        <small *ngIf="form.controls.description.touched && form.controls.description.invalid">
+          2000 caractères maximum.
+        </small>
+      </label>
+
+      <label class="poke-form__field">
+        <span>Difficulté</span>
+        <select formControlName="difficulty">
+          <option *ngFor="let difficulty of difficulties" [value]="difficulty">
+            {{ difficulty }}
+          </option>
+        </select>
+      </label>
+
+      <label class="poke-form__field">
+        <span>Statut</span>
+        <select formControlName="status">
+          <option *ngFor="let questStatus of statuses" [value]="questStatus">
+            {{ questStatus }}
+          </option>
+        </select>
+      </label>
+
+      <label class="poke-form__field poke-form__field--full">
+        <span>Points de récompense</span>
+        <input type="number" formControlName="rewardPoints" min="0" />
+        <small *ngIf="form.controls.rewardPoints.touched && form.controls.rewardPoints.invalid">
+          Les points de récompense sont obligatoires (≥ 0).
+        </small>
       </label>
     </div>
 
