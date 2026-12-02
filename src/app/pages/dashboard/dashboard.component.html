@@ -1,3 +1,77 @@
-<section class="page-stub pq-card">
-  <p class="text-muted">Zone Dashboard — contenu métier à venir.</p>
+<section class="dash">
+  <header class="pq-page-head">
+    <div>
+      <p class="pq-page-head__eyebrow">Vue d'ensemble</p>
+      <h2 class="pq-page-head__title">Dashboard</h2>
+      <p class="pq-page-head__subtitle">
+        Suis ta progression de dresseur : collection, quêtes en cours et points gagnés.
+      </p>
+    </div>
+    <a routerLink="/pokemon/new" class="pq-btn pq-btn--accent"><span aria-hidden="true">+</span> Ajouter un Pokémon</a>
+  </header>
+
+  <div class="pq-state" *ngIf="loading">
+    <div class="pq-spinner" aria-hidden="true"></div>
+    <p>Chargement du tableau de bord…</p>
+  </div>
+
+  <ng-container *ngIf="!loading">
+    <div class="pq-state pq-state--error" *ngIf="error">
+      <p>Certaines données n'ont pas pu être chargées. Vérifie que l'API est démarrée.</p>
+    </div>
+
+    <ul class="dash__stats" *ngIf="!error">
+      <li class="pq-card dash__stat">
+        <span class="dash__stat-value">{{ pokemons.length }}</span>
+        <span class="dash__stat-label">Pokémon capturés</span>
+      </li>
+      <li class="pq-card dash__stat">
+        <span class="dash__stat-value">{{ countByStatus(Status.AVAILABLE) }}</span>
+        <span class="dash__stat-label">Quêtes disponibles</span>
+      </li>
+      <li class="pq-card dash__stat">
+        <span class="dash__stat-value">{{ countByStatus(Status.IN_PROGRESS) }}</span>
+        <span class="dash__stat-label">Quêtes en cours</span>
+      </li>
+      <li class="pq-card dash__stat dash__stat--accent">
+        <span class="dash__stat-value">{{ totalPoints }}</span>
+        <span class="dash__stat-label">Points gagnés</span>
+      </li>
+    </ul>
+
+    <div class="dash__grid" *ngIf="!error">
+      <section class="pq-card">
+        <div class="dash__section-head">
+          <h3 class="dash__section-title">Derniers Pokémon</h3>
+          <a routerLink="/pokemon" class="dash__link">Tout voir →</a>
+        </div>
+        <p class="dash__empty" *ngIf="!recentPokemons.length">Aucun Pokémon pour l'instant.</p>
+        <ul class="dash__pokes">
+          <li *ngFor="let p of recentPokemons">
+            <a [routerLink]="['/pokemon', p.id]" class="dash__poke">
+              <img [src]="p.imageUrl || 'assets/pokemon-placeholder.svg'" [alt]="''" loading="lazy" (error)="onImageError($event)" />
+              <span>{{ p.name }}</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="pq-card">
+        <div class="dash__section-head">
+          <h3 class="dash__section-title">Quêtes en cours</h3>
+          <a routerLink="/quests" class="dash__link">Tout voir →</a>
+        </div>
+        <p class="dash__empty" *ngIf="!activeQuests.length">Aucune quête en cours.</p>
+        <ul class="dash__quests">
+          <li *ngFor="let q of activeQuests">
+            <a [routerLink]="['/quests', q.id]" class="dash__quest">
+              <span class="dash__quest-title">{{ q.title }}</span>
+              <span class="pq-chip" [ngClass]="'pq-chip--' + q.difficulty.toLowerCase()">{{ difficultyLabels[q.difficulty] }}</span>
+              <span class="dash__quest-pts">{{ q.rewardPoints }} pts</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </ng-container>
 </section>
